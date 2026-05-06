@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Photo Collage Maker</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <h1>Photo Collage Maker</h1>
+        
+        <div class="controls">
+            <div class="control-group">
+                <label for="rowLength">Photos per row:</label>
+                <input type="number" id="rowLength" min="1" max="10" value="3">
+            </div>
+            
+            <div class="control-group">
+                <label for="aspectRatio">Aspect ratio:</label>
+                <select id="aspectRatio">
+                    <option value="1">1:1 (Square)</option>
+                    <option value="1.5">3:2 (Landscape)</option>
+                    <option value="0.667">2:3 (Portrait)</option>
+                    <option value="1.333">4:3</option>
+                    <option value="1.777">16:9</option>
+                </select>
+            </div>
+            
+            <div class="control-group">
+                <label for="spacing">Spacing (px):</label>
+                <input type="number" id="spacing" min="0" max="50" value="10">
+            </div>
+            
+            <div class="control-group">
+                <label for="photoUpload" class="upload-btn">Upload Photos</label>
+                <input type="file" id="photoUpload" accept="image/*" multiple>
+            </div>
+            
+            <button id="previewBtn" class="action-btn">Preview</button>
+            <button id="downloadBtn" class="action-btn">Download (High Resolution)</button>
+        </div>
+        
+        <div id="grid" class="grid"></div>
+        
+        <div id="cropModal" class="modal">
+            <div class="modal-content">
+                <h2>Crop Photo</h2>
+                <div id="cropContainer">
+                    <canvas id="cropCanvas"></canvas>
+                </div>
+                <div class="modal-buttons">
+                    <button id="cropSaveBtn">Save</button>
+                    <button id="cropCancelBtn">Cancel</button>
+                </div>
+            </div>
+        </div>
+        
+        <div id="previewModal" class="modal">
+            <div class="modal-content preview-modal">
+                <h2>Preview</h2>
+                <canvas id="previewCanvas"></canvas>
+                <button id="closePreviewBtn">Close</button>
+            </div>
+        </div>
+    </div>
+    
+    <script src="script.js"></script>
+</body>
+</html>
