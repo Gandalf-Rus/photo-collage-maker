@@ -24,6 +24,7 @@
                     <option value="0.667">2:3 (Portrait)</option>
                     <option value="1.333">4:3</option>
                     <option value="1.777">16:9</option>
+                    <option value="free">Free Ratio (Max Photo)</option>
                 </select>
             </div>
             
@@ -33,12 +34,32 @@
             </div>
             
             <div class="control-group">
+                <label for="padding">Padding (px):</label>
+                <input type="number" id="padding" min="0" max="100" value="10">
+            </div>
+            
+            <div class="control-group">
+                <label for="borderRadius">Corner radius: <span id="borderRadiusValue">0</span>%</label>
+                <input type="range" id="borderRadius" min="0" max="50" value="0" step="1">
+            </div>
+            
+            <div class="control-group">
                 <label for="photoUpload" class="upload-btn">Upload Photos</label>
                 <input type="file" id="photoUpload" accept="image/*" multiple>
             </div>
             
+            <div class="control-group">
+                <label for="exportQuality">Quality:</label>
+                <select id="exportQuality">
+                    <option value="original">Original (No compression)</option>
+                    <option value="4000">Ultra High (4000px)</option>
+                    <option value="3000" selected>High (3000px)</option>
+                    <option value="1920">Full HD (1920px)</option>
+                </select>
+            </div>
+            
             <button id="previewBtn" class="action-btn">Preview</button>
-            <button id="downloadBtn" class="action-btn">Download (High Resolution)</button>
+            <button id="downloadBtn" class="action-btn">Download</button>
         </div>
         
         <div id="grid" class="grid"></div>
@@ -51,6 +72,7 @@
                 </div>
                 <div class="modal-buttons">
                     <button id="cropSaveBtn">Save</button>
+                    <button id="cropResetBtn">Reset Crop</button>
                     <button id="cropCancelBtn">Cancel</button>
                 </div>
             </div>
